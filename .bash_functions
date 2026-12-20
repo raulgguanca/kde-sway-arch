@@ -59,4 +59,14 @@ bkup() {
   gocryptfs /run/media/$1/RABACKUP1/.files/dotFiles/ ~/Downloads/encript
 }
 
-export -f ranger_cd gm gplm gc gk ym clVar ms nt clnt bkup
+delOrphans() {
+  orphans=$(pacman -Qdtq)
+if [ -n "$orphans" ]; then
+  echo $orphans > orphans.txt
+  sudo pacman -Rns $orphans
+else
+  echo "No orphan packages"
+fi
+}
+
+export -f ranger_cd gm gplm gc gk ym clVar ms nt clnt bkup delOrphans
